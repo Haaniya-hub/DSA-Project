@@ -4,6 +4,9 @@
 
 using namespace std;
 
+
+//-----Doctor Module------
+
 struct Doctor
 {
 int doctorID;
@@ -200,24 +203,252 @@ cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 }
 
-      
-      
-      
+void doctorModuleMenu(DoctorManagement& doctorSystem)
+{
+  int choice;
+  do
+    {
 
-      
-     
+    cout<<"\n        Doctor Management Menu       \n";
+    cout<<"1. Insert Doctor \n";
+    cout<<"2. Searh Doctor  \n";
+    cout<<"3. Update Doctor \n";
+    cout<<"4. Delete Doctor \n";
+    cout<<"5. Display all Doctors \n";
+    cout<<"0. Back to Main Menu or Exit \n";
 
+    cout<<"\n Enter choice : ";
+    cin>>choice;
 
+    if(cin.fail())
+    {
+      clearInvalidInput();
+      cout<< "Invalid input, Pleaze enter a number\n";
+      continue;
 
+    }
 
+    if (choice ==1)
+    {
+    string name, specialization, contact;
+    double fee;
 
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
+    cout<<"\n Enter Doctor Name: ";
+    getline(cin, name);
 
+    cout<<"\n Enter Specialization: ";
+    getline(cin, specialization);
 
+    cout<<"\n Enter contact: ";
+    getline(cin, contact);
 
+    cout<<"\n Enter consultation fee: ";
+    cin>>fee;
+
+    if(cin.fail())
+    {
+    clearInvalidInput();
+    fee= 2500.0;
+    cout<<"Invalid fee input, Defaulting fee to 2500 \n";
+    }
+    
+  int createdId = doctorSystem.insertDoctor(name, specialization, contact, fee);
+  cout<<"\nDoctor added successfully";
+  cout<<"\nID Assigned :"<<createdId;
+  }
+
+  else if (choice == 2)
+  {
+   int id;
+   cout<<"\nEnter Doctor ID to search: ";
+   cin>>id;
+
+   if(cin.fail())
+   {
+   clearInvalidInput();
+   cout<<"Invalid id ,pleaze enter a number \n";
+   continue;
+   }
+
+   Doctor* d= doctorSystem.findDoctor(id);
+   if(d !=NULL)
+   {
+   cout<<"\nFound ID: " << d->doctorID;
+   cout<<"\nName: " << d->name;
+   cout<<"\nSpecialization: " << d->specialization;
+   cout<<"\nContact: "< <d->contact;
+   cout<<"\nFee: "<< d->fee;
+   cout<<"\n";
+   }
+   else 
+   {
+   cout<<"Doctor with ID " << id <<"not found.\n";
+   }
+   }
+   else if (choice == 3)
+   {
+   int id;
+   cout<<"Enter Doctor ID to Update: ";
+   cin>>id;
+
+   if(cin.fail())
+   {
+   clearInvalidInput();
+   cout<<"Invalid ID, pleaze enter a number.\n";
+   continue;
+   }
+
+   Doctor* target = doctorSystem.findDoctor(id);
+   if(target==NULL)
+   {
+   cout<<"Doctor with ID "<<id<<"not found.\n";
+   }
+   else
+   {
+   int upChoice;
+   cout<< "\nWhat do you want to update?\n";
+   cout<<"1. Name\n";
+   cout<<"2. Specialization\n";
+   cout<<"3. Contact\n";
+   cout<<"4. Fee\n";
+   cout<<"5. All(Name, Specialization, Contact, Fee)\n";
+
+   cout<<"Enter choice: ";
+   cin>>upChoice;
+
+   if(cin.fail())
+   {
+   clearInvalidInput();
+   cout<<"Invalid choice\n";
+   continue;
+   }
+
+   string newName = target->name;
+   string newSpec = target->speialization;
+   string newContact= target->contact;
+   double newFee = target->fee;
+
+   if(upChoice == 1)
+   {
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+   cout<<"\nEnter new name: ";
+   getline(cin, newName);
+
+   doctorSystem.updateDotorById(id, newName, newSpec, newContact);
+   cout<<"Name updated\n";
+   }
+
+   else if(upChoice == 2)
+   {
+   cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+  cout<<"Enter new specialization: ";
+  getline(cin, newSpec);
+  doctorSystem.updateDoctorById(id, newName, newSpec, newContact);
+  cout<<"Specialization updated\n";
+  }
+
+  else if (upChoice == 3)
+  {
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
+  cout<<"Enter new contact: ";
+  getline(cin, newContact);
+  doctorSystem.updateDoctorById(id, newName, newSpec, newContact);
+  cout<<"Contact updated\n";
+  }
+  else if (upChoice == 4)
+  {
+  cout<<"Enter new fee: ";
+  cin>>newFee;
+  if(cin.fail())
+  {
+  clearInvalidInput();
+  cout<<"Invalid fee\n";
+  continue;
+  }
+
+  doctorSystem.updateDoctorFeeById(id, newFee);
+  cout<<"Fee updated\n";
+  }
+
+  else if (upChoice == 5)
+  {
+  cin.ignore(numeric_limits<streamsize>::max(), '\n');
+  cout<<"Enter new name: ";
+  getline(cin, newName);
+
+  cout<<"Enter new specialization: ";
+  getline(cin, newSpec);
+
+  cout<<"Entre new contact: ";
+  getline(cin, newContact);
+
+  cout<<"Enter new fee: ";
+  cin>>newFee;
+
+  if(cin.fail())
+  {
+  clearInvalidInput();
+  cout<<"Invalid fee \n";
+  continue;
+  }
+
+  if(doctorSystem.updateDoctorById((id, newName, newSpec, newContact) && doctorSystem.updateDoctorFeeById(id, newFee))
+  {
+  cout<<"All details updated\n";
+  }
+  }
+  else
+  {
+  cout<<"Invalid update option\n";
+  }
+    }
+    }
+    else if (choice == 4)
+    {
+    int id;
+    cout<<"Enter Doctor ID to Delete: ";
+    cin>>id;
+
+    if(cin.fail())
+    {
+    clearInvalidInput();
+    cout<<"Invalid ID , pleaze enter a number.\n";
+    continue;
+    }
+
+    if(doctorSystem.deleteDoctorById(id))
+    {
+    cout<<"Doctor deleted successfully.\n";
+    }
+
+    else
+    {
+    cout<<"Doctor not found or list is empty.\n";
+    }
+    }
+    else if(choice == 5)
+    {
+    doctorSystem.displayDoctors();
+    }
+
+    else if (choice == 0)
+    {
+    cout<<"Exiting Doctor Module\n";
+    }
+
+    else
+    {
+    cout<<"Invalid choice, Try again.\n";
+    }
+    }
+    }
+    while(choice != 0)
+    }
   
-  
-  
+
 
 
 
