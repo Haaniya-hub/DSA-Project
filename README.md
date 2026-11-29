@@ -5,8 +5,9 @@
 using namespace std;
 
 
-//-----Doctor Module------
+//------Doctor Module------
 
+//Node structure represnt a single doctor in doubly linkedlist
 struct Doctor
 {
 int doctorID;
@@ -15,9 +16,10 @@ string specialization;
 string contact;
 
 double fee;
-Doctor* next;
-Doctor* prev;
+Doctor* next;  //pointer to the next doctor node
+Doctor* prev;   //pointer to the previous doctor node
 
+//Constructor to initialize doctor fields and pointers
 Doctor(int id, string dName, string dSpec, string dContact, double dFee = 2500.0)
 {
 doctorID = id;
@@ -31,12 +33,13 @@ prev = NULL;
 }
 };
 
+//Manage doctor records dynamically using doubly linkedlist
 class DoctorManagement 
 {
 private:
 
-Doctor * head;
-Doctor * tail;
+Doctor * head;   //first doctor node in list
+Doctor * tail;    //last doctor node in list
 int nextId;
 
 public:
@@ -52,6 +55,7 @@ bool isEmpty() const
 return head == NULL;
 }
 
+//search doctor 
 Doctor* findDoctor(int id) const
 {
 Doctor* current = head;
@@ -64,12 +68,12 @@ if(current->doctorID ==id)
   return NULL;
   }
 
+//insert new doctor at end of doubly linked list
   int insertDoctor(string name, string specialization ,string contact ,double fee = 2500.0)
   {
   int assignedId = nextId++;
-  Doctor* newDoctor = new Doctor(assignedId, name, specialization, contact,fee)
+  Doctor* newDoctor = new Doctor(assignedId, name, specialization, contact,fee);
 
-  {
   if (head==NULL)
   {
   head = tail = newDoctor;
@@ -83,6 +87,7 @@ if(current->doctorID ==id)
   return assignedId;
   }
 
+ //Update function
   bool updateDoctorById(int id, string newName, string newSpec, string newContact)
   {
   Doctor* target = findDoctor(id);
@@ -108,6 +113,7 @@ if(current->doctorID ==id)
   return true;
 }
 
+//delete doctor node by id
 bool deleteDoctorById(int id)
 {
 if (isEmpty())
@@ -122,13 +128,13 @@ return false;
 }
 
 if(current == head && current == tail)
-{
+{   //only one node in the list
      head = NULL;
      tail = NULL;
 }
 
 else if ( current == head)
-{
+{   //deleting head node
  head = head->next;
 if(head != NULL)
 { 
@@ -137,7 +143,7 @@ if(head != NULL)
 }
 
 else if (current == tail)
-{
+{   //deleting tail node
 tail = tail->prev;
 
 if (tail != NULL)
@@ -147,7 +153,7 @@ if (tail != NULL)
 }
 }
 else
-{
+{   //deleting node from  middle
   current->prev->next = current->next;
   current->next->prev = current->prev;
 }
@@ -156,6 +162,8 @@ delete current;
 return true;
 }
 
+
+//traverses and display all doctors recors
 void displayDoctors() const
 {
      if(isEmpty())
@@ -179,6 +187,7 @@ void displayDoctors() const
       }
       }
 
+//free all dynamically allocated doctor nodes
  ~DoctorManagement()
  {
  Doctor* current = head;
@@ -278,7 +287,7 @@ void doctorModuleMenu(DoctorManagement& doctorSystem)
    cout<<"\nFound ID: " << d->doctorID;
    cout<<"\nName: " << d->name;
    cout<<"\nSpecialization: " << d->specialization;
-   cout<<"\nContact: "< <d->contact;
+   cout<<"\nContact: " << d->contact;
    cout<<"\nFee: "<< d->fee;
    cout<<"\n";
    }
@@ -303,7 +312,7 @@ void doctorModuleMenu(DoctorManagement& doctorSystem)
    Doctor* target = doctorSystem.findDoctor(id);
    if(target==NULL)
    {
-   cout<<"Doctor with ID "<<id<<"not found.\n";
+   cout<<"Doctor with ID "<< id <<"not found.\n";
    }
    else
    {
@@ -444,8 +453,8 @@ void doctorModuleMenu(DoctorManagement& doctorSystem)
     cout<<"Invalid choice, Try again.\n";
     }
     }
-    }
-    while(choice != 0)
+    
+    while(choice != 0);
     }
   
 
