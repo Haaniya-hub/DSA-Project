@@ -904,6 +904,25 @@ switch(appointmentChoice) {
        while(appointmentChoice !=6);
 }
 
+// =========================================================
+// COMBINED HOSPITAL MANAGEMENT SYSTEM ENTRY POINT
+// =========================================================
+
+int main() {
+// Initialize the three core data structures 
+DoctorManagement doctorSystem;
+PatientLinkedList patientSystem ;
+AppointmentManagement appointmentSystem ;
+
+int mainChoice;
+
+do{
+cout<< "\n==================================================";
+cout << "\n      HOSPITAL MANAGEMENT SYSTEM ";
+cout << "\n==================================================";
+
+
+
         
 
 
