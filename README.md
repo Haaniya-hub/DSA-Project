@@ -65,6 +65,8 @@ if(current->doctorID ==id)
 {
   return current;
   }
+  current = current->next;
+  }
   return NULL;
   }
 
@@ -345,7 +347,7 @@ void doctorModuleMenu(DoctorManagement& doctorSystem)
    cout<<"\nEnter new name: ";
    getline(cin, newName);
 
-   doctorSystem.updateDotorById(id, newName, newSpec, newContact);
+   doctorSystem.updateDoctorById(id, newName, newSpec, newContact);
    cout<<"Name updated\n";
    }
 
@@ -404,7 +406,7 @@ void doctorModuleMenu(DoctorManagement& doctorSystem)
   continue;
   }
 
-  if(doctorSystem.updateDoctorById((id, newName, newSpec, newContact) && doctorSystem.updateDoctorFeeById(id, newFee))
+  if(doctorSystem.updateDoctorById(id, newName, newSpec, newContact) && doctorSystem.updateDoctorFeeById(id, newFee))
   {
   cout<<"All details updated\n";
   }
