@@ -1045,7 +1045,7 @@ cin.ignore(numeric_limits<streamsize>::max(), '\n');
             current->doctorSpecialization = doc->specialization;
             current->fee = doc->fee;
 
-            cout<<'\n Appointment Updated Successfully!\n";
+            cout<<"\n Appointment Updated Successfully!\n";
             return;
 }
            current= current->next;
