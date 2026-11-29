@@ -526,7 +526,7 @@ return false ;
 
 //Appends a new patient node at the end of the singly linked list 
 bool addPatient ( string name , int age , string disease ) {
-Patient* newNode = new Patient ( nextId , name , age disease );
+Patient* newNode = new Patient ( nextId , name , age ,disease );
 nextId++;
 
 if(head==nullptr ) {
@@ -569,7 +569,7 @@ return true ;
 }
 
 //Delete a patient node by ID 
-bool deletePatientById  int id ) {
+bool deletePatientById  (int id ) {
 if (head == nullptr ) {
 return false ;
 }
@@ -596,7 +596,7 @@ curr = curr->next;
 }
 
 return false ;
-
+}
 //Traverses and prints all patients records from head to end 
 void traversePatients() const {
 if (head ==nullptr ){
@@ -631,9 +631,9 @@ cout<< " 0. Back to the main menu / Exit\n";
 cout<<" Enter choice ";
 cin>>choice ;
 
-id (cin.fail()){
+if (cin.fail()){
 clearInvalidInput();
-cout<" Invalid input ! Please enter a number .\n";
+cout<<" Invalid input ! Please enter a number .\n";
 continue;
 }
 
@@ -692,7 +692,7 @@ cout << "Found -> ID : " << p->id
      cin>> id;
 
 if (cin.fail ()) {
-clearInvalidInput():
+clearInvalidInput();
 cout<< " Invalid ID ! Please enter a number \n";
 continue ;
 }
@@ -770,7 +770,7 @@ cout << "Invalid update option ! \n";
 }
 } else if (choice == 4 ) {
 int id ;
-cout< "enter Patient ID to delete : " ;
+cout<< "enter Patient ID to delete : " ;
 cin>> id;
 
 if ( cin.fail()) {
@@ -785,7 +785,7 @@ cout << " Patient Deleted successfully \n";
 cout<< " Patient not found \n ";
 }
 }else if (choice == 5) {
-patients.traversePAtients();
+patients.traversePatients();
 }else if(choice== 0){
 cout <<" Exiting Patient Module .. \m";
 }else{
@@ -796,7 +796,7 @@ cout <<" Invalid choice ! Try again \n ";
 }
 
 //=====================================================
-MODULE 2: APPOINTMENT MANAGEMENT (QUEUE / LINKED LIST)
+//MODULE 2: APPOINTMENT MANAGEMENT (QUEUE / LINKED LIST)
 //=====================================================
 
 //Node structure storing appointment details along with linked patient & doctor info
@@ -813,7 +813,7 @@ struct Appointment {
        Appointment* next; //Pointer to next appointment in FIFO queue
 
 // Constructor to intialize all appointment fields 
-Appointment(int appId, int pId, string pNamee, string pDisease, int dId, string dSpec, string appDay, string appTime, double appFee) {
+Appointment(int appId, int pId, string pName, string pDisease, int dId, string dSpec, string appDay, string appTime, double appFee) {
        appointmentID = appId;
        patientID = pId;
        patientName = pName;
@@ -930,7 +930,7 @@ Appointment* newAppointment = new Appointment(
         dSpec,
         day,
         time,
-        appFee,
+        appFee
 );
 
 // Enqueue at rear
@@ -1175,16 +1175,16 @@ if(cin.fail()) {
      continue;
 }
 switch( mainChoice) {
-     case1:
+     case 1:
          doctorModuleMenu(doctorSystem);
          break;
-     case2:
+     case 2:
          appointmentModuleMenu(appointmentSystem, patientSystem, doctorSystem);
          break;
-     case3:
-         patientModuleMenu(patientSystem);
+     case 3:
+         PatientModuleMenu(patientSystem);
          break;
-      case0:
+      case 0:
          cout<<"\n Exiting Hospital Management System...\n";
          break;
       default:
