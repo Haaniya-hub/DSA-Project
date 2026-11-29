@@ -787,7 +787,7 @@ cout<< " Patient not found \n ";
 }else if (choice == 5) {
 patients.traversePatients();
 }else if(choice== 0){
-cout <<" Exiting Patient Module .. \m";
+cout <<" Exiting Patient Module .. \n";
 }else{
 cout <<" Invalid choice ! Try again \n ";
 }
