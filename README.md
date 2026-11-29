@@ -16,7 +16,7 @@ string contact;
 
 double fee;
 Doctor* next;
-Dotor* prev;
+Doctor* prev;
 
 Doctor(int id, string dName, string dSpec, string dContact, double dFee = 2500.0)
 {
@@ -326,7 +326,7 @@ void doctorModuleMenu(DoctorManagement& doctorSystem)
    }
 
    string newName = target->name;
-   string newSpec = target->speialization;
+   string newSpec = target->specialization;
    string newContact= target->contact;
    double newFee = target->fee;
 
@@ -567,7 +567,7 @@ return false ;
 if ( head->id == id ) {
 Patient* temp = head ;
 head = head->next ;
-delete temo ;
+delete temp ;
 return true ;
 }
 
@@ -588,7 +588,7 @@ return false ;
 
 //Traverses and prints all patients records from head to end 
 void traversePatients() const {
-if (head ==nulllptr ){
+if (head ==nullptr ){
 cout <<" No patient records found ( list is empty ).\n";
 return ;
 }
@@ -621,7 +621,7 @@ cout<<" Enter choice ";
 cin>>choice ;
 
 id (cin.fail()){
-clearInvaludInput();
+clearInvalidInput();
 cout<" Invalid input ! Please enter a number .\n";
 continue;
 }
@@ -647,7 +647,7 @@ cout<<"Age must be greater than 0 \n";
 continue;
 }
 cin.ignore(numeric_limits<streamsize>::max() , '\n');
-Cout<<" Enter Disease :";
+cout<<" Enter Disease :";
 getline(cin,disease);
 
 if (patients.addPatient(name, age , disease )) {
@@ -677,7 +677,7 @@ cout << "Found -> ID : " << p->id
      }
      }else if (choice == 3){
      int id;
-     cout <<" Enter Patiemt Id to update : " ;
+     cout <<" Enter Patient Id to update : " ;
      cin>> id;
 
 if (cin.fail ()) {
@@ -717,7 +717,7 @@ cin>> newAge ;
 if (cin.fail()) {
 clearInvalidInput();
 cout<< " Invalid age ! Please enter a number \n" ;
-cintinue ;
+continue ;
 }
 target->age=newAge ;
 cout<<"Age updated ! \n" ;
@@ -805,7 +805,7 @@ struct Appointment {
 Appointment(int appId, int pId, string pNamee, string pDisease, int dId, string dSpec, string appDay, string appTime, double appFee) {
        appointmentID = appId;
        patientID = pId;
-       patientName = pNmae;
+       patientName = pName;
        patientDisease = pDisease;
        doctorID = dId;
        doctorSpecialization = dSpec;
@@ -973,7 +973,7 @@ while(current!= NULL) {
         cout<< "\n Invalid ID!\n";
         return;
 }
-While(current != NULL) {
+while(current != NULL) {
         if(current-> patientID == id) {
         cout<<"\n Appointment Found!\n";
         found = true;
@@ -1087,7 +1087,7 @@ while(current!= NULL) {
 };
 
 // Interactive menu for Appointment Management operations
-void appointmentModuleMenu(AppointmentManagement& appointmentSystem, PatientLinnkedList& patients, DoctorManagement& doctors) {
+void appointmentModuleMenu(AppointmentManagement& appointmentSystem, PatientLinkedList& patients, DoctorManagement& doctors) {
      int appointmentChoice;
 
 do{
@@ -1122,7 +1122,7 @@ switch(appointmentChoice) {
        appointmentSystem.deleteAppointment();
        break;
        case 5:
-       appointmentSystem.displayAppointments();
+       appointmentSystem.displayAppointment();
        break;
        case 6:
        cout<<"\n Exiting Appointment Management...\n";
