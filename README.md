@@ -565,7 +565,7 @@ return false ;
 
 //Case 1: Target node is at the head 
 if ( head->id == id ) {
-Patient* temo = head ;
+Patient* temp = head ;
 head = head->next ;
 delete temo ;
 return true ;
@@ -594,7 +594,7 @@ return ;
 }
 
 Patient* curr=head ;
-cout <<"\m---Patient Records---\n";
+cout <<"\n---Patient Records---\n";
 while (curr!= nullptr ){
 cout << "ID : " <<curr->id
      << " | Name : " <<curr->name 
@@ -1151,9 +1151,41 @@ do{
 cout<< "\n==================================================";
 cout << "\n      HOSPITAL MANAGEMENT SYSTEM ";
 cout << "\n==================================================";
+cout<<  "\n1. Doctor Management Module";
+cout<<   "\n2. Appointment Management Module";
+cout<<   "\n3. Patient Management Module";
+cout<<   "\n0. Exit System";
+cout<<    "\nEnter Choice:";
+cin>>mainChoice;
 
-
-
+if(cin.fail()) {
+     clearInvalidInput();
+     cout<<"\n Invalid input! Please enter a number. \n";
+     continue;
+}
+switch( mainChoice) {
+     case1:
+         doctorModuleMenu(doctorSystem);
+         break;
+     case2:
+         appointmentModuleMenu(appointmentSystem, patientSystem, doctorSystem);
+         break;
+     case3:
+         patientModuleMenu(patientSystem);
+         break;
+      case0:
+         cout<<"\n Exiting Hospital Management System...\n";
+         break;
+      default:
+         cout<<"\n Invalid choice! Try again.\n";
+         break;
+  }
+  }
+  while(mainChoice != 0);
+  
+  return 0;
+  }
+  
         
 
 
